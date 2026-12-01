@@ -1,0 +1,13 @@
+# Variables de entorno reales (contienen valores sensibles)
+.env
+
+# Archivos generados por Python y pytest
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Archivos del sistema operativo y del editor
+.vscode/
+Thumbs.db
+.DS_Store
