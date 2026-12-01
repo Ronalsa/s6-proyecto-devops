@@ -1,6 +1,7 @@
 # Archivos que no deben copiarse a la imagen de la API
+# El prefijo **/ aplica la regla en cualquier subcarpeta
 tests/
 requirements-dev.txt
-__pycache__/
-*.pyc
+**/__pycache__/
+**/*.pyc
 .pytest_cache/
