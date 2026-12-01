@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de documentos de consulta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="sobretitulo">Unidad administrativa · Entorno local simulado</p>
+      <h1>Catálogo de documentos de consulta</h1>
+      <p class="descripcion">Versión única y vigente de los documentos, publicada desde un servicio común.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta estado" aria-labelledby="titulo-estado">
+      <div>
+        <h2 id="titulo-estado">Estado del servicio</h2>
+        <p class="detalle" id="estado-detalle">Verificando…</p>
+      </div>
+      <div class="estado-acciones">
+        <span class="indicador" id="estado-indicador">Verificando</span>
+        <button type="button" id="boton-verificar">Verificar estado</button>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-catalogo">
+      <div class="barra">
+        <h2 id="titulo-catalogo">Documentos</h2>
+        <label class="filtro">
+          Categoría
+          <select id="filtro-categoria">
+            <option value="">Todas</option>
+          </select>
+        </label>
+      </div>
+      <p class="detalle" id="resumen">Cargando catálogo…</p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Título</th>
+              <th>Categoría</th>
+              <th>Versión</th>
+              <th>Actualizado</th>
+              <th>Área</th>
+              <th>Formato</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-documentos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contenedor pie">
+    <p>Datos simulados con fines formativos. Flujo: navegador → frontend (Nginx) → api (Python Flask) por la red interna de Docker Compose.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

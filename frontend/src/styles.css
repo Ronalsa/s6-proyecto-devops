@@ -1,0 +1,39 @@
+﻿:root {
+  --fondo: #f4f6f8;
+  --superficie: #ffffff;
+  --texto: #1f2933;
+  --secundario: #52606d;
+  --borde: #d9e2ec;
+  --primario: #1d4e89;
+  --ok: #1e7b45;
+  --ok-fondo: #e3f4ea;
+  --error: #b42318;
+  --error-fondo: #fdecea;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+.contenedor { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.encabezado { background: var(--primario); color: #ffffff; padding: 32px 0 28px; margin-bottom: 24px; }
+.encabezado h1 { margin: 4px 0 6px; font-size: 1.9rem; }
+.sobretitulo, .descripcion { margin: 0; opacity: 0.85; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; }
+.tarjeta h2 { margin: 0; font-size: 1.15rem; }
+.detalle { margin: 6px 0 0; color: var(--secundario); font-size: 0.95rem; }
+.estado { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.estado-acciones { display: flex; align-items: center; gap: 12px; }
+.indicador { padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; background: var(--borde); }
+.indicador.ok { background: var(--ok-fondo); color: var(--ok); }
+.indicador.error { background: var(--error-fondo); color: var(--error); }
+button, select { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); cursor: pointer; }
+button:hover { border-color: var(--primario); }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.filtro { display: flex; align-items: center; gap: 8px; color: var(--secundario); }
+.tabla-contenedor { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+th { color: var(--secundario); font-weight: 600; white-space: nowrap; }
+/* Código, versión, fecha, área y formato en una sola línea; el título se ajusta */
+td { white-space: nowrap; }
+td:nth-child(2) { white-space: normal; }
+.categoria { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #e6eef8; color: var(--primario); font-size: 0.85rem; white-space: nowrap; }
+.pie { color: var(--secundario); font-size: 0.85rem; padding-bottom: 32px; }
