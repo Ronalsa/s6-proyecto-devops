@@ -1,0 +1,124 @@
+﻿# =============================================================================
+# compose.yaml - Catálogo de documentos de consulta (Tarea 6 DevOps, Set A)
+#
+# Definición declarativa de la arquitectura común:
+#   Navegador -> frontend (Nginx, puerto 8080) -> api (Python Flask, puerto 5000)
+#
+# Uso:    docker compose up -d --build
+# Estado: docker compose ps
+# Cierre: docker compose down
+# =============================================================================
+
+# Nombre del proyecto: prefijo de contenedores, red e imágenes creadas por Compose
+name: s6-proyecto-devops
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # Servicio api: entrega el catálogo simulado (/api/documentos) y el estado
+  # del servicio (/health). No se publica al equipo anfitrión.
+  # ---------------------------------------------------------------------------
+  api:
+    # Construye la imagen desde api/Dockerfile y la etiqueta con una versión
+    build: ./api
+    image: s6-catalogo-api:1.0.0
+
+    # Variables de entorno. Los valores se leen desde el archivo .env (no versionado)
+    environment:
+      APP_ENV: ${APP_ENV:-local}
+      # Valor sensible: si falta en .env, Compose se detiene con este mensaje
+      SECRET_KEY: ${SECRET_KEY:?Defina SECRET_KEY en el archivo .env}
+
+    # Puerto interno: solo es accesible dentro de la red de Compose (sin "ports")
+    expose:
+      - "5000"
+
+    # Healthcheck: la API se considera saludable si /health responde
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    # Política de reinicio: se recupera ante fallas, salvo que se detenga manualmente
+    restart: unless-stopped
+
+    # Seguridad: sin escalada de privilegios y sin capacidades del kernel innecesarias
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+    # Límites de recursos del contenedor
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+    # Rotación de logs: máximo 3 archivos de 10 MB
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    networks:
+      - red_catalogo
+
+  # ---------------------------------------------------------------------------
+  # Servicio frontend: interfaz web en http://localhost:8080. Nginx sirve la
+  # interfaz y reenvía /api/ al servicio "api" usando su nombre de servicio.
+  # ---------------------------------------------------------------------------
+  frontend:
+    build: ./frontend
+    image: s6-catalogo-frontend:1.0.0
+
+    # Único puerto publicado: equipo anfitrión 8080 -> contenedor 80
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+    # Volumen de configuración: Nginx usa config/nginx/default.conf en solo lectura
+    volumes:
+      - ./config/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+    # Dependencia: el frontend inicia solo cuando la API está saludable
+    depends_on:
+      api:
+        condition: service_healthy
+
+    # Healthcheck: Nginx debe responder la página principal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    networks:
+      - red_catalogo
+
+# -----------------------------------------------------------------------------
+# Red propia del proyecto: los servicios se comunican por nombre (api, frontend)
+# -----------------------------------------------------------------------------
+networks:
+  red_catalogo:
+    driver: bridge
