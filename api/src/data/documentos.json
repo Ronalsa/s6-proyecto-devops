@@ -1,0 +1,12 @@
+﻿[
+  {"codigo": "DOC-001", "titulo": "Reglamento interno de la unidad administrativa", "categoria": "Normativa", "version": "3.0", "actualizado": "2026-08-12", "area": "Dirección", "formato": "PDF"},
+  {"codigo": "DOC-002", "titulo": "Política de uso de carpetas compartidas", "categoria": "Normativa", "version": "1.2", "actualizado": "2026-09-03", "area": "Informática", "formato": "PDF"},
+  {"codigo": "DOC-003", "titulo": "Procedimiento de solicitud de materiales", "categoria": "Procedimientos", "version": "2.1", "actualizado": "2026-10-01", "area": "Abastecimiento", "formato": "PDF"},
+  {"codigo": "DOC-004", "titulo": "Procedimiento de archivo y respaldo de documentos", "categoria": "Procedimientos", "version": "1.4", "actualizado": "2026-07-22", "area": "Informática", "formato": "DOCX"},
+  {"codigo": "DOC-005", "titulo": "Formulario de solicitud de permisos administrativos", "categoria": "Formularios", "version": "2.0", "actualizado": "2026-06-15", "area": "Personal", "formato": "PDF"},
+  {"codigo": "DOC-006", "titulo": "Formulario de rendición de gastos", "categoria": "Formularios", "version": "1.1", "actualizado": "2026-09-28", "area": "Finanzas", "formato": "XLSX"},
+  {"codigo": "DOC-007", "titulo": "Informe de gestión del primer semestre", "categoria": "Informes", "version": "1.0", "actualizado": "2026-08-05", "area": "Dirección", "formato": "PDF"},
+  {"codigo": "DOC-008", "titulo": "Informe de inventario de equipos", "categoria": "Informes", "version": "1.3", "actualizado": "2026-11-10", "area": "Informática", "formato": "XLSX"},
+  {"codigo": "DOC-009", "titulo": "Acta de reunión de coordinación de octubre", "categoria": "Actas", "version": "1.0", "actualizado": "2026-10-30", "area": "Dirección", "formato": "PDF"},
+  {"codigo": "DOC-010", "titulo": "Acta de revisión de procedimientos internos", "categoria": "Actas", "version": "1.0", "actualizado": "2026-11-18", "area": "Calidad", "formato": "PDF"}
+]
