@@ -120,10 +120,44 @@ jobs:
         if: always()
         run: docker compose down
 
-  # 4) Despliegue simulado: muestra el procedimiento, no publica en servidores externos
+  # 4) Escaneo de vulnerabilidades de las imagenes (practica DevSecOps complementaria)
+  #    La accion se fija por SHA de commit (v0.35.0): una etiqueta puede moverse, un SHA no.
+  #    Modo informativo: muestra hallazgos HIGH y CRITICAL con correccion disponible.
+  escaneo:
+    name: Escaneo de vulnerabilidades (Trivy)
+    needs: [validar, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v6
+
+      - name: Build de imagenes para el escaneo
+        run: |
+          docker build -t s6-catalogo-api:1.0.0 ./api
+          docker build -t s6-catalogo-frontend:1.0.0 ./frontend
+
+      - name: Escanear imagen de la API
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          image-ref: s6-catalogo-api:1.0.0
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: '0'
+
+      - name: Escanear imagen del frontend
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          image-ref: s6-catalogo-frontend:1.0.0
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: '0'
+
+  # 5) Despliegue simulado: muestra el procedimiento, no publica en servidores externos
   deploy:
     name: Deploy simulado
-    needs: build
+    needs: [build, escaneo]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
